@@ -1,0 +1,192 @@
+# Raspberry Pi Network Switch Performance Configuration
+# Kernel-level optimizations for high-performance networking
+
+performance:
+  # CPU optimization settings
+  cpu_governor: "performance"
+  cpu_frequency_scaling: false
+  cpu_affinity:
+    network_processes: [0, 1] # CPU cores for network processing
+    switch_engine: [2, 3] # CPU cores for switch engine
+
+  # Memory optimization settings
+  memory_swappiness: 10
+  memory_allocation:
+    vm_dirty_ratio: 15
+    vm_dirty_background_ratio: 5
+    vm_dirty_expire_centisecs: 3000
+    vm_dirty_writeback_centisecs: 500
+
+  # Network optimization settings
+  network_optimization: true
+  interrupt_coalescing: true
+
+  # TCP stack optimizations
+  tcp_optimizations:
+    congestion_control: "bbr"
+    window_scaling: true
+    selective_ack: true
+    timestamps: true
+    sack: true
+    fack: true
+    tcp_nodelay: true
+    tcp_fastopen: true
+    tcp_slow_start_after_idle: false
+    tcp_tw_reuse: true
+
+  # Network buffer sizes
+  buffer_sizes:
+    rmem_default: 262144 # 256KB
+    rmem_max: 16777216 # 16MB
+    wmem_default: 262144 # 256KB
+    wmem_max: 16777216 # 16MB
+    netdev_max_backlog: 5000
+    somaxconn: 65535
+
+  # TCP buffer settings
+  tcp_buffers:
+    tcp_rmem: "4096 87380 16777216" # min default max
+    tcp_wmem: "4096 65536 16777216" # min default max
+
+  # Network interface optimizations
+  interface_optimizations:
+    # Interrupt coalescing settings
+    rx_coalesce_usecs: 100
+    rx_max_coalesced_frames: 10
+    tx_coalesce_usecs: 100
+    tx_max_coalesced_frames: 10
+
+    # Adaptive coalescing
+    adaptive_rx: true
+    adaptive_tx: true
+
+  # Process priority settings
+  process_priority:
+    switch_engine: -10 # High priority for switch engine
+    network_optimizer: -5 # Medium priority for optimizer
+    dashboard: 0 # Normal priority for dashboard
+
+  # I/O optimization
+  io_optimization:
+    # I/O scheduler
+    io_scheduler: "mq-deadline"
+
+    # Read-ahead buffer
+    read_ahead_kb: 4096
+
+    # I/O priority
+    io_priority: "realtime"
+
+  # Power management (disabled for performance)
+  power_management:
+    # Disable power saving for network interfaces
+    disable_power_saving: true
+
+    # Keep CPU cores active
+    keep_cores_active: true
+
+    # Disable USB autosuspend
+    disable_usb_autosuspend: true
+
+  # Kernel parameters for high performance
+  kernel_parameters:
+    # Network parameters
+    net.core.rmem_default: 262144
+    net.core.rmem_max: 16777216
+    net.core.wmem_default: 262144
+    net.core.wmem_max: 16777216
+    net.core.netdev_max_backlog: 5000
+    net.core.somaxconn: 65535
+
+    # TCP parameters
+    net.ipv4.tcp_congestion_control: "bbr"
+    net.ipv4.tcp_window_scaling: 1
+    net.ipv4.tcp_timestamps: 1
+    net.ipv4.tcp_sack: 1
+    net.ipv4.tcp_fack: 1
+    net.ipv4.tcp_nodelay: 1
+    net.ipv4.tcp_fastopen: 3
+    net.ipv4.tcp_slow_start_after_idle: 0
+    net.ipv4.tcp_tw_reuse: 1
+    net.ipv4.ip_local_port_range: "1024 65535"
+
+    # Memory parameters
+    vm.swappiness: 10
+    vm.dirty_ratio: 15
+    vm.dirty_background_ratio: 5
+    vm.dirty_expire_centisecs: 3000
+    vm.dirty_writeback_centisecs: 500
+
+    # File system parameters
+    fs.file-max: 1000000
+    fs.inotify.max_user_watches: 524288
+
+  # Performance monitoring thresholds
+  monitoring_thresholds:
+    # CPU usage thresholds
+    cpu_usage_warning: 70
+    cpu_usage_critical: 90
+
+    # Memory usage thresholds
+    memory_usage_warning: 80
+    memory_usage_critical: 95
+
+    # Network latency thresholds (milliseconds)
+    latency_warning: 5
+    latency_critical: 10
+
+    # Packet loss thresholds (percentage)
+    packet_loss_warning: 0.1
+    packet_loss_critical: 1.0
+
+    # Throughput thresholds (Mbps)
+    throughput_warning: 800
+    throughput_critical: 500
+
+  # Optimization profiles
+  profiles:
+    # High-performance profile
+    high_performance:
+      cpu_governor: "performance"
+      memory_swappiness: 5
+      network_optimization: true
+      interrupt_coalescing: true
+      process_priority:
+        switch_engine: -20
+        network_optimizer: -10
+
+    # Balanced profile
+    balanced:
+      cpu_governor: "ondemand"
+      memory_swappiness: 10
+      network_optimization: true
+      interrupt_coalescing: true
+      process_priority:
+        switch_engine: -10
+        network_optimizer: -5
+
+    # Power-saving profile
+    power_saving:
+      cpu_governor: "powersave"
+      memory_swappiness: 60
+      network_optimization: false
+      interrupt_coalescing: false
+      process_priority:
+        switch_engine: 0
+        network_optimizer: 0
+
+  # Automatic optimization
+  auto_optimization:
+    # Enable automatic optimization based on load
+    enabled: true
+
+    # Load thresholds for profile switching
+    load_thresholds:
+      high_load: 80
+      low_load: 20
+
+    # Profile switching delays (seconds)
+    switching_delay: 30
+
+    # Performance monitoring interval (seconds)
+    monitoring_interval: 10

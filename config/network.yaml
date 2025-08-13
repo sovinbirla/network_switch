@@ -1,0 +1,107 @@
+# Raspberry Pi Network Switch Configuration
+# Network topology and node settings
+
+network:
+  # Master node configuration
+  master_node: "192.168.1.100"
+
+  # Switch nodes configuration
+  nodes:
+    - id: 1
+      ip: "192.168.1.101"
+      role: "switch"
+      description: "Primary switch node"
+      priority: 1
+
+    - id: 2
+      ip: "192.168.1.102"
+      role: "switch"
+      description: "Secondary switch node"
+      priority: 2
+
+    - id: 3
+      ip: "192.168.1.103"
+      role: "switch"
+      description: "Tertiary switch node"
+      priority: 3
+
+  # Network performance settings
+  performance:
+    # TCP congestion control algorithm
+    tcp_congestion: "bbr"
+
+    # Network buffer sizes
+    buffer_size: "16MB"
+
+    # Maximum connections per node
+    max_connections: 10000
+
+    # Connection timeout (seconds)
+    connection_timeout: 30
+
+    # Heartbeat interval (seconds)
+    heartbeat_interval: 1
+
+    # Performance monitoring interval (seconds)
+    monitoring_interval: 5
+
+# Dashboard configuration
+dashboard:
+  host: "0.0.0.0"
+  port: 8080
+  refresh_interval: 5
+  metrics_retention: 3600 # 1 hour
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "/var/log/raspberry_pi_switch.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Security settings
+security:
+  # Enable authentication for API endpoints
+  enable_auth: false
+
+  # API key for authenticated requests
+  api_key: ""
+
+  # Allowed IP ranges for management access
+  allowed_ips:
+    - "192.168.1.0/24"
+    - "127.0.0.1/32"
+
+# Monitoring and alerting
+monitoring:
+  # Enable performance monitoring
+  enable_monitoring: true
+
+  # Alert thresholds
+  alerts:
+    cpu_usage_threshold: 80
+    memory_usage_threshold: 85
+    latency_threshold: 10 # milliseconds
+    packet_loss_threshold: 1 # percentage
+
+  # Notification settings
+  notifications:
+    email_enabled: false
+    email_recipients: []
+    webhook_enabled: false
+    webhook_url: ""
+
+# Backup and recovery
+backup:
+  # Enable automatic configuration backup
+  enable_backup: true
+
+  # Backup interval (hours)
+  backup_interval: 24
+
+  # Backup retention (days)
+  backup_retention: 7
+
+  # Backup location
+  backup_location: "/var/backups/raspberry_pi_switch"
